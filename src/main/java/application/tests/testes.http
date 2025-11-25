@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:8080
+@createdUser = professor
+@createdPass = 123
+@basicAuth = Basic {{createdUser}} {{createdPass}}
+
+### Registrar usuário
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "username": "professor",
+    "password": "123",
+    "role": "USER"
+}
+
+### Criar curso
+POST {{baseUrl}}/cursos
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+    "nome": "Big Data no Agronegócio",
+    "descricao": "Graduação",
+    "cargaHoraria": 2880,
+    "status": "ATIVO"
+}
+
+### Listar cursos
+GET {{baseUrl}}/cursos
+Authorization: {{basicAuth}}
+
+### Cadastrar aluno
+POST {{baseUrl}}/alunos
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+    "nome": "Bruno Angelo de Souza",
+    "email": "angelo.brunomail@gmail.com",
+    "telefone": "1499999999",
+    "dataMatricula": "2025-11-25"
+}
+
+### Listar alunos
+GET {{baseUrl}}/alunos
+Authorization: {{basicAuth}}
+
+### Criar matrícula
+POST {{baseUrl}}/matriculas
+Authorization: {{basicAuth}}
+Content-Type: application/json
+
+{
+    "status": "ATIVA",
+    "dataMatricula": "2025-11-25",
+    "aluno": { "id": 2 },
+    "curso": { "id": 1 }
+}
+
+### Listar matrículas
+GET {{baseUrl}}/matriculas
+Authorization: {{basicAuth}}
